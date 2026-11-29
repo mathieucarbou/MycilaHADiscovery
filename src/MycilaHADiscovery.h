@@ -1428,7 +1428,7 @@ namespace Mycila {
     class Discovery {
       public:
         Discovery() = default;
-        Discovery(PublisherCallback publisher) : _publisher(std::move(publisher)) {}
+        explicit Discovery(PublisherCallback publisher) : _publisher(std::move(publisher)) {}
         Discovery(
           Device device,
           std::string baseTopic,
