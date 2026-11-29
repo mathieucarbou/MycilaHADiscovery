@@ -1435,7 +1435,9 @@ namespace Mycila {
           _publisher(std::move(publisher)),
           _baseTopic(std::move(baseTopic)) {}
 
+        void setDevice(Device device) { _device = std::move(device); }
         const Device& getDevice() const { return _device; }
+        void setBaseTopic(std::string baseTopic) { _baseTopic = std::move(baseTopic); }
         const std::string& getBaseTopic() const { return _baseTopic; }
 
         // OPTIONAL: HA discovery topic, default to MYCILA_HA_DISCOVERY_TOPIC

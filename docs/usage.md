@@ -33,6 +33,22 @@ The `~` in component topics is replaced by Home Assistant with the base topic.
 
 `setDiscoveryTopic()` (default `homeassistant`) and `setWillTopic()` configure where configurations and the last will are published.
 
+## Updating discovery settings
+
+`setDevice()` replaces the whole `Device`. This example copies the current device so it can change the display name and keep the device ID when moving a controller to the workshop.
+
+```cpp
+auto device = haDiscovery.getDevice();
+device.name = "Workshop controller";
+haDiscovery.setDevice(std::move(device));
+haDiscovery.setBaseTopic("workshop/controller");
+haDiscovery.publish<Mycila::HA::Gauge>("temperature", "Temperature", "~/temperature", "temperature", nullptr, "°C");
+```
+
+The setters take effect on the next publication. Republish each affected component so Home Assistant receives the new settings. In this example, `~/temperature` resolves to `workshop/controller/temperature`. Keeping the device ID and component ID preserves the default discovery topic and unique ID.
+
+Changing the device ID changes the default discovery topic and generated unique ID. To retire the old ID, call `unpublish()` for each affected component before calling `setDevice()`.
+
 ## Publishing Components
 
 `publish()` and `unpublish()` accept two forms:
@@ -40,7 +56,7 @@ The `~` in component topics is replaced by Home Assistant with the base topic.
 1. **Template parameters** — construct and publish in one call, when no optional property is needed:
 
    ```cpp
-   haDiscovery.publish<Mycila::HA::Button>("restart", "Restart", "~/system/restart", "restart", Mycila::HA::Category::DIAGNOSTIC);
+   haDiscovery.publish<Mycila::HA::Button>("restart", "Restart", "~/system/restart", "restart", nullptr, Mycila::HA::Category::DIAGNOSTIC);
    ```
 
 2. **A `std::unique_ptr<Component>`** — when optional properties (`category`, `unit`, `icon`, bounds, availability...) need to be configured:
