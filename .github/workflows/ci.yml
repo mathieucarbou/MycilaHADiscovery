@@ -67,4 +67,10 @@ jobs:
           pip install --upgrade cryptography
           pip install --upgrade intelhex
       
-      - run: PLATFORMIO_SRC_DIR=examples/Discovery PIO_BOARD=${{ matrix.board }} pio run -e ${{ matrix.env }}
+      - name: Build examples
+        run: |
+          for example in examples/*/; do
+            [ -d "$example" ] || continue
+            echo "Building $example"
+            PLATFORMIO_SRC_DIR="$example" PIO_BOARD=${{ matrix.board }} pio run -e ${{ matrix.env }}
+          done
