@@ -31,7 +31,9 @@ Mycila::HA
 | Method | Description |
 | :-- | :-- |
 | `Discovery(Device, std::string baseTopic, PublisherCallback)` | Store device, base topic and publisher callback |
+| `setDevice(Device)` | Update the device identity for subsequent publications |
 | `const Device& getDevice() const` | Return the device identity by const reference |
+| `setBaseTopic(std::string)` | Update the base topic for subsequent publications |
 | `const std::string& getBaseTopic() const` | Return the base topic by const reference |
 | `setDiscoveryTopic(std::string)` | Change the discovery prefix (default `homeassistant`) |
 | `const std::string& getDiscoveryTopic() const` | Return the current discovery prefix by const reference |

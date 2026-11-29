@@ -1427,7 +1427,9 @@ namespace Mycila {
     // https://www.home-assistant.io/integrations/mqtt/#mqtt-discovery
     class Discovery {
       public:
-        explicit Discovery(
+        Discovery() = default;
+        explicit Discovery(PublisherCallback publisher) : _publisher(std::move(publisher)) {}
+        Discovery(
           Device device,
           std::string baseTopic,
           PublisherCallback publisher) :
@@ -1435,8 +1437,13 @@ namespace Mycila {
           _publisher(std::move(publisher)),
           _baseTopic(std::move(baseTopic)) {}
 
+        void setDevice(Device device) { _device = std::move(device); }
         const Device& getDevice() const { return _device; }
+
+        void setBaseTopic(std::string baseTopic) { _baseTopic = std::move(baseTopic); }
         const std::string& getBaseTopic() const { return _baseTopic; }
+
+        void setPublisher(PublisherCallback publisher) { _publisher = std::move(publisher); }
 
         // OPTIONAL: HA discovery topic, default to MYCILA_HA_DISCOVERY_TOPIC
         void setDiscoveryTopic(std::string discoveryTopic) { _discoveryTopic = std::move(discoveryTopic); };

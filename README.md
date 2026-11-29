@@ -59,6 +59,8 @@ Setup:
   haDiscovery.setWillTopic("~/status");
 ```
 
+Use `setDevice()` and `setBaseTopic()` to update an existing `Discovery` instance. Republish affected components to apply the changes in Home Assistant. See [Updating discovery settings](docs/usage.md#updating-discovery-settings) and the [ReconfigureDiscovery example](examples/ReconfigureDiscovery/ReconfigureDiscovery.ino).
+
 Then query state:
 
 ```c++
